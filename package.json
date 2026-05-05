@@ -1,4 +1,10 @@
-{
+    "appId": "com.dentlogic.clinic",
+    "productName": "DentLogic Clinic",
+    "copyright": "© 2026 DentLogic",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },{
   "name": "dentlogic-clinic",
   "version": "1.0.0",
   "description": "DentLogic Clinic — система управления протоколами ВНЧС",
@@ -10,13 +16,7 @@
     "build:all": "electron-builder --win --mac"
   },
   "build": {
-    "appId": "com.dentlogic.clinic",
-    "productName": "DentLogic Clinic",
-    "copyright": "© 2026 DentLogic",
-    "directories": {
-      "output": "dist",
-      "buildResources": "build"
-    },
+
     "files": [
       "main.js",
       "preload.js",
@@ -56,7 +56,14 @@
     },
     "dmg": {
       "title": "DentLogic Clinic"
-    }
+    },
+    "asar": false,
+    "extraResources": [
+      {
+        "from": "src",
+        "to": "src"
+      }
+    ]
   },
   "devDependencies": {
     "electron": "^28.3.3",
