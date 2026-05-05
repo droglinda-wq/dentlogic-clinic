@@ -48,10 +48,19 @@ function createLoginWindow() {
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      webSecurity: false
     }
   });
-  loginWin.loadFile(path.join(__dirname, 'src', 'login.html'));
+
+  const loginPath = path.join(__dirname, 'src', 'login.html');
+  loginWin.loadFile(loginPath).catch(err => {
+    dialog.showErrorBox('Ошибка загрузки', 'Не найден файл: ' + loginPath + '\n' + err.message);
+  });
+
+  loginWin.webContents.on('did-fail-load', (e, code, desc, url) => {
+    dialog.showErrorBox('Ошибка рендера', `code=${code}\ndesc=${desc}\nurl=${url}`);
+  });
 }
 
 function createMainWindow(doctor) {
@@ -64,10 +73,15 @@ function createMainWindow(doctor) {
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      webSecurity: false
     }
   });
-  mainWin.loadFile(path.join(__dirname, 'src', 'app.html'));
+
+  const appPath = path.join(__dirname, 'src', 'app.html');
+  mainWin.loadFile(appPath).catch(err => {
+    dialog.showErrorBox('Ошибка загрузки', 'Не найден файл: ' + appPath + '\n' + err.message);
+  });
 
   // Передаём данные врача после загрузки
   mainWin.webContents.once('did-finish-load', () => {
