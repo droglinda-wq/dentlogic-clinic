@@ -51,7 +51,7 @@ function createLoginWindow() {
       nodeIntegration: false
     }
   });
-  loginWin.loadFile('src/login.html');
+  loginWin.loadFile(path.join(__dirname, 'src', 'login.html'));
 }
 
 function createMainWindow(doctor) {
@@ -67,7 +67,7 @@ function createMainWindow(doctor) {
       nodeIntegration: false
     }
   });
-  mainWin.loadFile('src/app.html');
+  mainWin.loadFile(path.join(__dirname, 'src', 'app.html'));
 
   // Передаём данные врача после загрузки
   mainWin.webContents.once('did-finish-load', () => {
