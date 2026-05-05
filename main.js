@@ -2,6 +2,15 @@ const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
+
+// ── Путь к файлам (работает и в dev, и после сборки) ──────
+function appFile(...parts) {
+  const base = app.isPackaged
+    ? path.join(process.resourcesPath, 'app')
+    : __dirname;
+  return path.join(base, ...parts);
+}
+
 // ── Пути к данным ──────────────────────────────────────────
 const DATA_DIR = app.getPath('userData');
 const DOCTORS_FILE  = path.join(DATA_DIR, 'doctors.json');
@@ -46,14 +55,14 @@ function createLoginWindow() {
     center: true,
     title: 'DentLogic Clinic',
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      preload: appFile('preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
       webSecurity: false
     }
   });
 
-  const loginPath = path.join(__dirname, 'src', 'login.html');
+  const loginPath = appFile('src', 'login.html');
   loginWin.loadFile(loginPath).catch(err => {
     dialog.showErrorBox('Ошибка загрузки', 'Не найден файл: ' + loginPath + '\n' + err.message);
   });
@@ -71,14 +80,14 @@ function createMainWindow(doctor) {
     minHeight: 600,
     title: `DentLogic Clinic — ${doctor.name}`,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      preload: appFile('preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
       webSecurity: false
     }
   });
 
-  const appPath = path.join(__dirname, 'src', 'app.html');
+  const appPath = appFile('src', 'app.html');
   mainWin.loadFile(appPath).catch(err => {
     dialog.showErrorBox('Ошибка загрузки', 'Не найден файл: ' + appPath + '\n' + err.message);
   });
