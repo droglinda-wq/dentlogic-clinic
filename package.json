@@ -1,69 +1,36 @@
-    "appId": "com.dentlogic.clinic",
-    "productName": "DentLogic Clinic",
-    "copyright": "© 2026 DentLogic",
-    "directories": {
-      "output": "dist",
-      "buildResources": "build"
-    },{
+{
   "name": "dentlogic-clinic",
   "version": "1.0.0",
-  "description": "DentLogic Clinic — система управления протоколами ВНЧС",
+  "description": "DentLogic Clinic",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "build:win": "electron-builder --win",
-    "build:mac": "electron-builder --mac",
-    "build:all": "electron-builder --win --mac"
+    "build:mac": "electron-builder --mac"
   },
   "build": {
-
+    "appId": "com.dentlogic.clinic",
+    "productName": "DentLogic Clinic",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
     "files": [
       "main.js",
       "preload.js",
       "src/**/*"
     ],
+    "extraResources": [
+      { "from": "src", "to": "src" }
+    ],
     "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "build/icon.ico"
-    },
-    "mac": {
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "x64",
-            "arm64"
-          ]
-        }
-      ],
-      "icon": "build/icon.icns",
-      "category": "public.app-category.medical"
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "installerLanguages": [
-        "ru"
-      ],
-      "language": "1049"
-    },
-    "dmg": {
-      "title": "DentLogic Clinic"
-    },
-    "asar": false,
-    "extraResources": [
-      {
-        "from": "src",
-        "to": "src"
-      }
-    ]
+      "allowToChangeInstallationDirectory": true
+    }
   },
   "devDependencies": {
     "electron": "^28.3.3",
